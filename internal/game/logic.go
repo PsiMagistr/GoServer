@@ -544,7 +544,13 @@ func handleBattleTurn(c *Client, h *Hub, data map[string]interface{}) {
 	}
 
 	// 3. ВАЛИДАЦИЯ (тоже внутри лока)
-	if err := h.validateBattleTurn(c, req.Spells); err != nil {
+	/**/
+	char := battle.DefenderData
+	if c.Character.ID == battle.AttackerData.ID {
+		char = battle.AttackerData
+	}
+	/**/
+	if err := h.validateBattleTurn(char, req.Spells); err != nil {
 		battle.mu.Unlock()
 		h.BattleMsg(c, err.Error())
 		return

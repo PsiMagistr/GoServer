@@ -195,11 +195,11 @@ export const battleController = {
         console.log("===Mana===")
         console.log(this.battleData.you)
         console.log("===Mana===")
-        if (stats.totalMana + spell.mana_cost > this.battleData.you.mana) {
+        /*if (stats.totalMana + spell.mana_cost > this.battleData.you.mana) {
             //alert("Недостаточно маны для такой комбинации! ");
             socket_events.battle_log({text:"Недостаточно маны для такой комбинации!"});
             return;
-        }
+        }*/
         const freeIndex = this.slots.indexOf(null)
         if (freeIndex !== -1) {
             this.slots[freeIndex] = spell;
